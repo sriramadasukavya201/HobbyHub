@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        <img
+        src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+        class="avatar">
+
+        <h2 id="username">User</h2>
+
+        <p class="bio">
+            Coding Enthusiast | Hobby Explorer
+        </p>
+
+        <div class="stats">
+
+            <div>
+                <h3 id="postsCount">0</h3>
+                <p>Posts</p>
+            </div>
+
+            <div>
+                <h3>2026</h3>
+                <p>Joined</p>
+            </div>
+
+        </div>
+
+        <a href="dashboard.html" class="back-btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+const username =
+localStorage.getItem("username") || "Guest";
+
+document.getElementById("username").innerText =
+username;
+
+fetch("/posts")
+.then(res=>res.json())
+.then(posts=>{
+
+const count =
+posts.filter(
+p=>p.author===username
+).length;
+
+document.getElementById("postsCount")
+.innerText = count;
+
+});
+
+</script>
+
+</body>
+</html>
